@@ -5,8 +5,7 @@ V Androidu existuje několik způsobů, jak ukládat data v aplikacích. Každá
 ## 1. SharedPreferences
 
 SharedPreferences je ideální pro ukládání jednoduchých dat v páru klíč-hodnota, například uživatelských nastavení nebo stavů přepínačů.
-
-### Ukázka kódu:
+Například:
 ```kotlin
 val sharedPreferences = getSharedPreferences("MyPreferences", Context.MODE_PRIVATE)
 val editor = sharedPreferences.edit()
@@ -22,7 +21,7 @@ SharedPreferences ukládají data ve formátu XML a jsou dostupné v rámci cel�
 ## 2. Internal Storage
 Internal Storage umožňuje ukládání soukromých dat přímo do interní paměti zařízení. Tato data jsou dostupná pouze pro aplikaci.
 
-### Ukázka kódu:
+Například:
 ```kotlin
 val filename = "myfile.txt"
 val fileContents = "Hello, World!"
@@ -38,7 +37,7 @@ Data uložená v interní paměti jsou bezpečnější, protože jsou přístupn
 ## 3. External Storage
 Externí úložiště umožňuje ukládání větších objemů dat, které jsou dostupné i mimo aplikaci (například pro uživatele prostřednictvím **File Manageru**).
 
-### Ukázka kódu:
+Například:
 ```kotlin
 val externalFile = File(getExternalFilesDir(null), "myExternalFile.txt")
 externalFile.writeText("Data uložená v externím úložišti.")
@@ -50,7 +49,7 @@ Používání externího úložiště vyžaduje oprávnění od uživatele a je 
 ## 4. SQLite
 SQLite je integrovaná relační databáze, která umožňuje ukládání strukturovaných dat přímo v zařízení.
 
-### Ukázka kódu:
+Například:
 ```kotlin
 val dbHelper = object : SQLiteOpenHelper(context, "MyDatabase.db", null, 1) {
     override fun onCreate(db: SQLiteDatabase) {
@@ -75,7 +74,7 @@ SQLite je skvělá pro aplikace, které vyžadují práci s relačními databáz
 ## 5. Room Database
 Room je abstraktní vrstva nad SQLite, která usnadňuje práci s databázemi díky objektově-relačnímu mapování (ORM).
 
-### Ukázka kódu:
+Například:
 ```kotlin
 @Entity
 data class User(
@@ -111,7 +110,7 @@ Room nabízí čistší a bezpečnější práci s databázemi v porovnání s p
 
 Content Providers umožňují sdílení dat mezi aplikacemi. Tato metoda je vhodná pro aplikace, které potřebují data exportovat nebo importovat z jiných aplikací.
 
-### Ukázka kódu:
+Například:
 ```kotlin
 val uri = Uri.parse("content://com.example.app.provider/users")
 val cursor = contentResolver.query(uri, null, null, null, null)
@@ -129,7 +128,7 @@ Content Providers jsou užitečné pro práci s daty, která mohou být sdílena
 
 DataStore je moderní řešení pro ukládání jednoduchých dat v párech klíč-hodnota. Je navrženo jako náhrada za SharedPreferences a nabízí asynchronní ukládání.
 
-### Ukázka kódu:
+Například:
 ```kotlin
 val dataStore: DataStore<Preferences> = context.createDataStore(name = "settings")
 val EXAMPLE_KEY = stringPreferencesKey("example_key")
@@ -147,7 +146,7 @@ DataStore je výkonnější a bezpečnější než SharedPreferences, zvláště
 
 Pro aplikace, které potřebují synchronizovat data mezi různými zařízeními nebo zálohovat data na server, lze využít cloudová úložiště, jako je [Firebase](https://firebase.google.com/) nebo [Google Cloud](https://cloud.google.com/).
 
-### Ukázka kódu:
+Například:
 ```kotlin
 val storage = Firebase.storage
 val storageRef = storage.reference
@@ -171,7 +170,7 @@ Cloudová úložiště jsou vhodná pro aplikace, které pracují s velkým mno�
 
 Tato metoda je podobná klasickým SharedPreferences, ale přidává šifrování dat, čímž zvyšuje bezpečnost citlivých informací, jako jsou přihlašovací údaje nebo tokeny.
 
-### Ukázka kódu:
+Například:
 ```java
  MasterKey masterKey = new MasterKey.Builder(context)
      .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
@@ -197,7 +196,7 @@ Tato metoda je ideální pro aplikace, které pracují s citlivými údaji a pot
 
 Cache je dočasné úložiště, které umožňuje ukládání dat, která mohou být snadno a rychle obnovena, jako například obrázky nebo soubory [json (JavaScript Object Notation)](https://cs.wikipedia.org/wiki/JavaScript_Object_Notation). Data v cache mohou být odstraněna systémem, pokud zařízení potřebuje uvolnit paměť.
 
-### Ukázka kódu:
+Například:
 ```kotlin
 object FileUtil {
 
@@ -227,7 +226,7 @@ Cache úložiště je vhodné pro data, která nejsou kritická a mohou být obn
 
 Proto DataStore je alternativní metoda k klasickému DataStore pro ukládání strukturovaných dat pomocí protokolů ([Protocol Buffers](https://protobuf.dev/)). Tato metoda umožňuje efektivnější serializaci a je vhodná pro komplexnější strukturovaná data.
 
-### Ukázka kódu:
+Například:
 ```kotlin
 val dataStore = context.createDataStore(
     fileName = "user_prefs.pb",
