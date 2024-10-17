@@ -239,3 +239,51 @@ val userPreferences = dataStore.data.first()
 Tato metoda je užitečná, pokud potřebujete ukládat strukturovaná data a chcete optimalizovat serializaci a výkon.
 
 **Zdroj:** [Android Developers - Proto DataStore](https://developer.android.com/topic/libraries/architecture/datastore)
+
+# Přehled o volbě vhodného úložiště
+
+Správný výběr metody ukládání dat závisí na požadavcích aplikace. Zde je průvodce, který pomůže vývojářům při rozhodování:
+
+- **Bezpečnost**: Pokud aplikace pracuje s citlivými údaji (např. přihlašovací údaje), doporučuje se použít **Encrypted SharedPreferences** nebo **Room** s šifrováním.
+- **Výkon**: Pro rychlý přístup k datům, která nejsou velká nebo složitá, je **SharedPreferences** nebo **DataStore** dobrou volbou.
+- **Synchronizace dat**: Pokud aplikace potřebuje synchronizaci mezi zařízeními, doporučuje se použít **Cloud-based storage**, například Firebase nebo Google Cloud.
+- **Kapacita dat**: Pokud aplikace pracuje s velkými objemy dat, například obrázky nebo video soubory, **External Storage** je nejvhodnější možností.
+
+Výběr vhodného úložiště by měl být proveden na základě těchto faktorů, aby byla aplikace optimalizována z hlediska výkonu a bezpečnosti.
+
+---
+
+# Tabulka srovnání
+
+V tabulce níže je vybráno pár způsobů ukládání, které autora zrovna napadly. Srovnány jsou dle pár kritérií a obsahují subjektivní pohled autora. Samozřejmě jsou možné i jiné názory a připomínky – pokud máte nějaké vlastní zkušenosti, klidně se o ně podělte.
+
+| Metoda                 | Rychlost | Velikost dat      | Zabezpečení               | Snadnost implementace |
+|------------------------|----------|-------------------|---------------------------|-----------------------|
+| SharedPreferences       | Vysoká   | Malá               | Nízká                      | Jednoduchá            |
+| Encrypted SharedPreferences | Střední  | Malá               | Vysoká                      | Střední               |
+| Internal Storage        | Vysoká   | Střední            | Vysoká                      | Jednoduchá            |
+| External Storage        | Střední  | Velká              | Nízká (pokud není šifrováno)| Střední               |
+| SQLite                  | Střední  | Střední až velká   | Vysoká (s šifrováním)       | Složitější            |
+| Room Database           | Střední  | Střední až velká   | Vysoká (s šifrováním)       | Střední               |
+| DataStore               | Vysoká   | Malá               | Střední                    | Střední               |
+| Cloud-based storage     | Závisí na síti | Velká      | Závisí na implementaci      | Střední               |
+
+---
+
+# Best practices (autorovy osvědčené postupy)
+
+Při práci s ukládáním dat v Android aplikacích je důležité dodržovat následující principy, které se autorovi při vývoji mobilních aplikací (nejen v androidu) staly užitečnými:
+
+1. **Správa oprávnění**: Při použití externího úložiště nebo přístupu k citlivým datům vždy zajistěte, že aplikace správně požádá o oprávnění, aby uživatel věděl, proč jsou jeho data potřebná.
+   
+2. **Optimalizace výkonu**: Ukládejte pouze to, co je nezbytné, a zvažte možnost ukládat méně kritická data do cache pro rychlý přístup. Například obrázky nebo dočasné soubory ukládejte do cache úložiště.
+
+3. **Bezpečnost**: Při práci s citlivými údaji (např. hesly, osobními informacemi) vždy používejte šifrované metody ukládání dat, jako je **Encrypted SharedPreferences** nebo šifrovaná databáze Room.
+
+4. **Zálohování a obnova dat**: Pokud je aplikace náchylná na ztrátu dat (např. při odinstalování nebo aktualizaci), implementujte možnost zálohování dat (např. pomocí cloudového úložiště), aby uživatel nepřišel o svá důležitá data.
+
+5. **Práce s velkým množstvím dat**: Pokud aplikace pracuje s velkými datovými sadami, vždy používejte efektivní metody, jako je **SQLite** nebo **Room**, které jsou optimalizované pro práci s velkými objemy strukturovaných dat.
+
+Důležité je říci, že všechny poznatky a informace, které jsou k vidění výše, jsou pouze subjektivními názory autora této stránky. Jakékoliv nesrovnalosti či odlišné názory jsou zcela normální. 
+
+
